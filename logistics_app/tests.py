@@ -52,6 +52,44 @@ class APITestCase(APITestCase):
         response = self.client.get('/api/orders/')
         self.assertEqual(len(response.data), 1)  # Admin can see all orders
 
+    def test_order_retry(self):
+        # Create a failed order
+        order = Order.objects.create(product=self.product, quantity=10, created_by=self.profile, status='failed', has_been_processed=True)
+
+        # Test retry endpoint
+        response = self.client.post(f'/api/orders/{order.id}/retry/')
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertIn('Order retry initiated', response.data['status'])
+
+        # Check order was reset
+        order.refresh_from_db()
+        self.assertEqual(order.status, 'pending')
+        self.assertFalse(order.has_been_processed)
+
+    def test_export_logic(self):
+        # Create some orders for export
+        Order.objects.create(product=self.product, quantity=5, created_by=self.profile, status='approved')
+        Order.objects.create(product=self.product, quantity=3, created_by=self.profile, status='pending')
+
+        # Create export
+        response = self.client.post('/api/exports/')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        export_id = response.data['id']
+
+        # Check export was created
+        export = Export.objects.get(id=export_id)
+        self.assertEqual(export.status, 'pending')
+        self.assertEqual(export.requested_by, self.profile)
+
+        # Simulate export processing (in real scenario this would be done by Celery)
+        from .tasks import export_orders
+        export_orders(export_id)
+
+        # Check export completed
+        export.refresh_from_db()
+        self.assertEqual(export.status, 'ready')
+        self.assertIsNotNone(export.file)
+
 
 
 class TaskTestCase(TestCase):

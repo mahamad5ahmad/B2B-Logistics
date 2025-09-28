@@ -36,4 +36,5 @@ class OrderCreateSerializer(serializers.ModelSerializer):
 class ExportSerializer(serializers.ModelSerializer):
     class Meta:
         model = Export
-        fields = '__all__'
+        fields = ['id', 'created_at', 'status', 'file', 'note']
+        read_only_fields = ['id', 'created_at', 'status', 'file']
