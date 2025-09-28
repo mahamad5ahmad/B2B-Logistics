@@ -2,7 +2,7 @@ from django.test import TestCase
 from django.contrib.auth.models import User
 from rest_framework.test import APITestCase
 from rest_framework import status
-from .models import Company, Profile, Product, Order, Export
+from .models import Company, Profile, Product, Order, Export 
 
 
 class ModelTestCase(TestCase):
@@ -17,7 +17,6 @@ class ModelTestCase(TestCase):
         self.assertEqual(order.status, 'pending')
         self.assertFalse(order.has_been_processed)
 
-
 class APITestCase(APITestCase):
     def setUp(self):
         self.company = Company.objects.create(name='Test Company', domain='test')
@@ -25,6 +24,8 @@ class APITestCase(APITestCase):
         self.profile = Profile.objects.create(user=self.user, company=self.company, role='operator')
         self.product = Product.objects.create(sku='TEST001', name='Test Product', stock_quantity=100, company=self.company)
         self.client.force_authenticate(user=self.user)
+        # Add company domain header for multi-tenancy
+        self.client.defaults['HTTP_X_COMPANY_DOMAIN'] = 'test'
 
     def test_order_creation_api(self):
         data = {'product': self.product.id, 'quantity': 10}
@@ -50,6 +51,7 @@ class APITestCase(APITestCase):
         # For now, just check permissions
         response = self.client.get('/api/orders/')
         self.assertEqual(len(response.data), 1)  # Admin can see all orders
+
 
 
 class TaskTestCase(TestCase):
