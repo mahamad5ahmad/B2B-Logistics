@@ -40,7 +40,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'rest_framework_simplejwt',
     'corsheaders',
-    'logistics_app',  # Our main app
+    'logistics_app',  
 ]
 
 MIDDLEWARE = [
@@ -53,6 +53,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'logistics_app.middleware.MultiTenantMiddleware',
+    'logistics_app.middleware.FeatureToggleMiddleware',
 ]
 
 ROOT_URLCONF = 'logistics.urls'

@@ -76,3 +76,25 @@ class Export(models.Model):
 
     def __str__(self):
         return f"Export {self.id} by {self.requested_by.user.username}"
+
+
+class Feature(models.Model):
+    FEATURE_CHOICES = [
+        ('order_creation', 'Order Creation'),
+        ('bulk_orders', 'Bulk Order Creation'),
+        ('order_retry', 'Order Retry'),
+        ('exports', 'Data Exports'),
+        ('admin_actions', 'Admin Bulk Actions'),
+    ]
+
+    company = models.ForeignKey(Company, on_delete=models.CASCADE)
+    feature_name = models.CharField(max_length=50, choices=FEATURE_CHOICES)
+    is_enabled = models.BooleanField(default=True)
+    created_at = models.DateTimeField(default=timezone.now)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        unique_together = ['company', 'feature_name']
+
+    def __str__(self):
+        return f"{self.company.name} - {self.feature_name}: {'Enabled' if self.is_enabled else 'Disabled'}"

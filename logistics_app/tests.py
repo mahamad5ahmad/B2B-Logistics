@@ -3,7 +3,7 @@ from django.contrib.auth.models import User
 from rest_framework.test import APITestCase
 from rest_framework import status
 from .models import Company, Profile, Product, Order, Export 
-
+from rest_framework.test import APITestCase, APIClient
 
 class ModelTestCase(TestCase):
     def setUp(self):
@@ -11,6 +11,7 @@ class ModelTestCase(TestCase):
         self.user = User.objects.create_user(username='testuser', password='testpass')
         self.profile = Profile.objects.create(user=self.user, company=self.company, role='operator')
         self.product = Product.objects.create(sku='TEST001', name='Test Product', stock_quantity=100, company=self.company)
+      
 
     def test_order_creation(self):
         order = Order.objects.create(product=self.product, quantity=10, created_by=self.profile)
@@ -23,8 +24,20 @@ class APITestCase(APITestCase):
         self.user = User.objects.create_user(username='testuser', password='testpass')
         self.profile = Profile.objects.create(user=self.user, company=self.company, role='operator')
         self.product = Product.objects.create(sku='TEST001', name='Test Product', stock_quantity=100, company=self.company)
+        #self.client.force_authenticate(user=self.user)
+        self.company2 = Company.objects.create(name='Test Company2', domain='test2')
+        self.user2 = User.objects.create_user(username='testuser2', password='testpass2')
+        self.profile2 = Profile.objects.create(user=self.user2, company=self.company, role='viewer')
+        self.product2 = Product.objects.create(sku='TEST0012', name='Test Product', stock_quantity=100, company=self.company2)          
         self.client.force_authenticate(user=self.user)
         # Add company domain header for multi-tenancy
+        self.client1 = APIClient()
+        self.client1.force_authenticate(user=self.user2)
+        self.client1.defaults['HTTP_X_COMPANY_DOMAIN'] = 'test'
+
+        self.client2 = APIClient()
+        self.client2.force_authenticate(user=self.user2)
+        self.client2.defaults['HTTP_X_COMPANY_DOMAIN'] = 'test'        
         self.client.defaults['HTTP_X_COMPANY_DOMAIN'] = 'test'
 
     def test_order_creation_api(self):
@@ -32,6 +45,10 @@ class APITestCase(APITestCase):
         response = self.client.post('/api/orders/', data, format='json')
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         self.assertEqual(Order.objects.count(), 1)
+        response = self.client2.post('/api/orders/', data, format='json')
+        response = self.client1.get('/api/orders/')
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response.data), 1)        
 
     def test_permissions(self):
         # Test that user can only see their company's products

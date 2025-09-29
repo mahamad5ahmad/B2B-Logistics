@@ -1,0 +1,387 @@
+{
+	"info": {
+		"_postman_id": "66a5ba76-9cb6-4a11-86d8-57131d9fa4da",
+		"name": "B2B Logistics",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "42629598"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Get JWT Token",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"username\": \"admin\",\r\n  \"password\": \"admin\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost/api/token/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"api",
+								"token",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Refresh Token",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"refresh\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc1ODk2MDk5NSwiaWF0IjoxNzU4ODc0NTk1LCJqdGkiOiIxMjdiMGFiYTA0ZGE0YjgwODM2NjE2ODNlOWQ4YzdiMiIsInVzZXJfaWQiOjF9.NVS5eX6PD8Xq8klCVAu_Sz0nq-2waxra8Zmq0psYAxY\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost/api/token/refresh/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"api",
+								"token",
+								"refresh",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "API Endpoints",
+			"item": [
+				{
+					"name": "List Products",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU5MjU1NzA0LCJpYXQiOjE3NTg5OTY1MDQsImp0aSI6ImYxNTZjMmQzOTQyMDQyMWJiNjE4Y2MxMDhlNmJiNjllIiwidXNlcl9pZCI6MX0.sMUCL5MZP-ucKKao6BrFQegwOne83aQmsoSs4ghrK24",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost/api/products/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"api",
+								"products",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Orders",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU5MjU1NzA0LCJpYXQiOjE3NTg5OTY1MDQsImp0aSI6ImYxNTZjMmQzOTQyMDQyMWJiNjE4Y2MxMDhlNmJiNjllIiwidXNlcl9pZCI6MX0.sMUCL5MZP-ucKKao6BrFQegwOne83aQmsoSs4ghrK24",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost/api/orders/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"api",
+								"orders",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Order",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU4OTgzNjA0LCJpYXQiOjE3NTg5ODMzMDQsImp0aSI6ImIxM2I3MzZkMzFhYjQ0YjFhYmRjYzYwNDM2ZTZkNmUzIiwidXNlcl9pZCI6MX0.i-_f2EKWjMCsJD8mssXozE9ZR6lCiEOtQINbzTljXZc",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"product\": 1,\r\n  \"quantity\": 10\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost/api/orders/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"api",
+								"orders",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Bulk Create Orders",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU5MjU1NzA0LCJpYXQiOjE3NTg5OTY1MDQsImp0aSI6ImYxNTZjMmQzOTQyMDQyMWJiNjE4Y2MxMDhlNmJiNjllIiwidXNlcl9pZCI6MX0.sMUCL5MZP-ucKKao6BrFQegwOne83aQmsoSs4ghrK24",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"orders\": [\r\n    {\"product\": 1, \"quantity\": 5},\r\n    {\"product\": 1, \"quantity\": 3}\r\n  ]\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost/api/orders/bulk/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"api",
+								"orders",
+								"bulk",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Retry Failed Order",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU4OTgzNjA0LCJpYXQiOjE3NTg5ODMzMDQsImp0aSI6ImIxM2I3MzZkMzFhYjQ0YjFhYmRjYzYwNDM2ZTZkNmUzIiwidXNlcl9pZCI6MX0.i-_f2EKWjMCsJD8mssXozE9ZR6lCiEOtQINbzTljXZc",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost/api/orders/1/retry/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"api",
+								"orders",
+								"1",
+								"retry",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Exports",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU4OTgzNjA0LCJpYXQiOjE3NTg5ODMzMDQsImp0aSI6ImIxM2I3MzZkMzFhYjQ0YjFhYmRjYzYwNDM2ZTZkNmUzIiwidXNlcl9pZCI6MX0.i-_f2EKWjMCsJD8mssXozE9ZR6lCiEOtQINbzTljXZc",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost/api/exports/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"api",
+								"exports",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Export",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU5MjU1NzA0LCJpYXQiOjE3NTg5OTY1MDQsImp0aSI6ImYxNTZjMmQzOTQyMDQyMWJiNjE4Y2MxMDhlNmJiNjllIiwidXNlcl9pZCI6MX0.sMUCL5MZP-ucKKao6BrFQegwOne83aQmsoSs4ghrK24",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\r\n    \"requested_by\" : 1\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost/api/exports/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"api",
+								"exports",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Download Export",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU4OTgzNjA0LCJpYXQiOjE3NTg5ODMzMDQsImp0aSI6ImIxM2I3MzZkMzFhYjQ0YjFhYmRjYzYwNDM2ZTZkNmUzIiwidXNlcl9pZCI6MX0.i-_f2EKWjMCsJD8mssXozE9ZR6lCiEOtQINbzTljXZc",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost/api/exports/1/download/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"api",
+								"exports",
+								"1",
+								"download",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Health Check",
+			"item": [
+				{
+					"name": "health",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost/health/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"health",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
